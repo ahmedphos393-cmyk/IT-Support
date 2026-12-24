@@ -51,7 +51,7 @@ export function AuthProvider({ children }) {
     localStorage.removeItem('token');
     localStorage.removeItem('user');
     setUser(null);
-    window.location.href = '/login';
+    window.location.hash = '#/login';
   };
 
   const refreshUser = async () => {

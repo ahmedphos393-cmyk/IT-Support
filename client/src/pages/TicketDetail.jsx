@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../context/AuthContext';
 import api from '../api';
+import { assetUrl } from '../config';
 import { StatusBadge, PriorityBadge, formatDate, Modal } from '../components/UI';
 import { Send, Paperclip, ShieldCheck, XCircle, ArrowLeft, Download } from 'lucide-react';
 
@@ -203,7 +204,7 @@ export default function TicketDetail() {
               <h3 className="font-semibold mb-3">{t('attachments')}</h3>
               <div className="space-y-2">
                 {attachments.map((a) => (
-                  <a key={a.id} href={`/uploads/${a.stored_name}`} target="_blank" rel="noreferrer" className="flex items-center justify-between p-3 rounded-lg border border-[var(--border)] hover:bg-gray-50 dark:hover:bg-[#1a2924]">
+                  <a key={a.id} href={assetUrl(`/uploads/${a.stored_name}`)} target="_blank" rel="noreferrer" className="flex items-center justify-between p-3 rounded-lg border border-[var(--border)] hover:bg-gray-50 dark:hover:bg-[#1a2924]">
                     <div className="flex items-center gap-3 min-w-0">
                       <Paperclip size={16} className="text-gray-400" />
                       <div className="min-w-0">

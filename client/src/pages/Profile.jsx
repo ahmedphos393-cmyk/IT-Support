@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useTranslation } from 'react-i18next';
 import api from '../api';
+import { API_BASE, setApiBase } from '../config';
 import { PageHeader } from '../components/UI';
 
 export default function Profile() {
@@ -14,6 +15,7 @@ export default function Profile() {
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [msg, setMsg] = useState('');
+  const [apiBase, setApiBaseInput] = useState(API_BASE);
 
   const save = async (e) => {
     e.preventDefault();
@@ -56,6 +58,16 @@ export default function Profile() {
           <div><label className="label">New Password</label><input className="input" type="password" value={newPassword} onChange={e=>setNewPassword(e.target.value)} /></div>
           <button className="btn-primary" type="submit">Update Password</button>
         </form>
+        {user?.role === 'admin' && (
+          <form onSubmit={(e) => { e.preventDefault(); setApiBase(apiBase); window.location.reload(); }} className="card p-5 space-y-4 xl:col-span-2">
+            <h3 className="font-semibold">Backend Server URL</h3>
+            <p className="text-xs text-[var(--muted)]">When hosted on GitHub Pages, set this to the active public backend URL (or empty for same-origin). You can also append <code>?api=https://your-backend</code> to the site URL.</p>
+            <div className="flex gap-3">
+              <input className="input flex-1" placeholder="https://your-tunnel.trycloudflare.com" value={apiBase} onChange={e=>setApiBaseInput(e.target.value)} />
+              <button className="btn-primary" type="submit">Save &amp; Reload</button>
+            </div>
+          </form>
+        )}
       </div>
     </div>
   );

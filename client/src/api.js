@@ -1,7 +1,8 @@
 import axios from 'axios';
+import { API_BASE } from './config';
 
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: `${API_BASE}/api`,
 });
 
 api.interceptors.request.use((config) => {
@@ -16,7 +17,7 @@ api.interceptors.response.use(
     if (err?.response?.status === 401) {
       localStorage.removeItem('token');
       localStorage.removeItem('user');
-      if (window.location.pathname !== '/login') window.location.href = '/login';
+      if (window.location.hash !== '#/login') window.location.hash = '#/login';
     }
     return Promise.reject(err);
   }
