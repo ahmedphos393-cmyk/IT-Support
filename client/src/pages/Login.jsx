@@ -54,7 +54,7 @@ export default function Login() {
         <div className="absolute inset-0 opacity-10" style={{backgroundImage:'radial-gradient(circle at 1px 1px, white 1px, transparent 0)', backgroundSize:'28px 28px'}} />
         <div className="relative">
           <div className="flex items-center gap-4">
-            <img src="/logo.png" alt="Phosphate Misr" className="w-16 h-16 object-contain bg-white/10 rounded-xl p-1" />
+            <img src="./logo.png" alt="Phosphate Misr" className="w-16 h-16 object-contain bg-white/10 rounded-xl p-1" />
             <div>
               <div className="text-2xl font-bold">{t('company')}</div>
               <div className="text-brand-100 text-sm">Phosphate Misr Company</div>
@@ -93,7 +93,7 @@ export default function Login() {
             <button onClick={toggleTheme} className="btn-secondary !px-3 !py-2">{document.documentElement.classList.contains('dark') ? <Sun size={16}/> : <Moon size={16}/>}</button>
           </div>
           <div className="lg:hidden flex items-center gap-3 mb-8">
-            <img src="/logo.png" alt="Logo" className="w-12 h-12 object-contain" />
+            <img src="./logo.png" alt="Logo" className="w-12 h-12 object-contain" />
             <div>
               <div className="font-bold text-lg text-brand-800 dark:text-brand-200">{t('company')}</div>
               <div className="text-sm text-[var(--muted)]">{t('appName')}</div>

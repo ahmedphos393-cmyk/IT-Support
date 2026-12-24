@@ -68,7 +68,7 @@ export default function Layout() {
       <aside className={`fixed inset-y-0 ${i18n.language === 'ar' ? 'right-0' : 'left-0'} z-40 w-72 bg-white dark:bg-[#121c18] border-r border-l-0 dark:border-[#22332d] border-[var(--border)] transform transition-transform duration-200 lg:translate-x-0 ${sidebarOpen ? 'translate-x-0' : (i18n.language === 'ar' ? 'translate-x-full lg:translate-x-0' : '-translate-x-full lg:translate-x-0')}`}>
         <div className="h-full flex flex-col">
           <div className="px-5 py-5 border-b border-[var(--border)] flex items-center gap-3">
-            <img src="/logo.png" alt="Logo" className="w-11 h-11 object-contain rounded" />
+            <img src="./logo.png" alt="Logo" className="w-11 h-11 object-contain rounded" />
             <div className="min-w-0">
               <div className="font-bold text-brand-800 dark:text-brand-200 leading-tight">{t('company')}</div>
               <div className="text-xs text-[var(--muted)] truncate">{t('appName')}</div>
