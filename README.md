@@ -24,7 +24,7 @@ Built as a full-stack, self-hosted system (React + Node.js/Express + SQLite).
 
 - **Frontend**: React + Vite + Tailwind CSS + Recharts + lucide-react
 - **Backend**: Node.js + Express
-- **Database**: SQLite (better-sqlite3) — relational, file-based, easy self-hosted deployment
+- **Database**: SQLite (Node.js built-in `node:sqlite`) — relational, file-based, easy self-hosted deployment
 - **Auth**: JWT + bcrypt password hashing
 - **Uploads**: Local disk (`server/uploads`)
 - **Email**: Nodemailer (SMTP configurable)
@@ -58,10 +58,10 @@ it support/
 ### 2) Install dependencies
 
 ```powershell
-cd "E:\Open Code\it support\server"
+cd "E:\Open Code\IT Support\server"
 npm install
 
-cd "E:\Open Code\it support\client"
+cd "E:\Open Code\IT Support\client"
 npm install
 ```
 
@@ -70,7 +70,7 @@ npm install
 Copy `.env.example` values into a real `.env` in `server/` (or set system env vars):
 
 ```powershell
-cd "E:\Open Code\it support\server"
+cd "E:\Open Code\IT Support\server"
 Copy-Item ..\.env.example .env
 ```
 
@@ -82,13 +82,13 @@ Edit `.env` as needed:
 
 Terminal 1 (API):
 ```powershell
-cd "E:\Open Code\it support\server"
+cd "E:\Open Code\IT Support\server"
 npm run dev
 ```
 
 Terminal 2 (Frontend):
 ```powershell
-cd "E:\Open Code\it support\client"
+cd "E:\Open Code\IT Support\client"
 npm run dev
 ```
 
@@ -97,15 +97,32 @@ Open: http://localhost:5173
 ### 5) Production build (self-hosted)
 
 ```powershell
-cd "E:\Open Code\it support\client"
+cd "E:\Open Code\IT Support\client"
 npm run build
 
-cd "E:\Open Code\it support\server"
+cd "E:\Open Code\IT Support\server"
 npm start
 ```
 
 The server serves the built frontend from `client/dist` when present.  
 Default URL: http://localhost:5000
+
+### 6) Publishing with GitHub Pages + Cloudflare Tunnel
+
+GitHub Pages hosts only static files, so the built frontend can be published on `gh-pages` while the Express/SQLite backend runs on your machine and is exposed over HTTPS with a Cloudflare quick tunnel.
+
+1. Keep the server running: `cd server; npm start` (port 5000).
+2. Start the tunnel: `cloudflared tunnel --url http://localhost:5000 --no-autoupdate`.
+3. Copy `client/dist/*` to a temporary folder, set `config.js` to
+   `window.ITSM_CONFIG = { API_BASE: 'https://<your-tunnel>.trycloudflare.com' };`,
+   add an empty `.nojekyll`, and push that folder to the `gh-pages` branch.
+4. Enable Pages in repository settings with source = `gh-pages` / root.
+5. If the temporary tunnel URL changes, update it without rebuilding by opening
+   `https://<user>.github.io/IT-Support/?api=https://<new-tunnel>.trycloudflare.com`
+   (or log in as Admin -> Profile -> Backend Server URL -> Save & Reload).
+
+The frontend uses hash-based routes and reads `config.js` at runtime, so the same
+`client/dist` build works both on localhost:5000 (same-origin `/api`) and on GitHub Pages.
 
 ## Default Seed Accounts
 
