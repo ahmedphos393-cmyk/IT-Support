@@ -161,6 +161,19 @@ Rules are configurable from **Admin > Assignment Rules**.
 7. **Engineer resolves ticket** -> requester gets in-app/email notification and can confirm closure (or it auto-closes after configured window).
 8. **Critical ticket exceeds SLA** -> SLA monitor marks breach and notifies assignee/team leader/IT managers.
 
+## Background Photography Credits
+
+The portal uses high-resolution phosphate-mining photographs as a subtle, crossfading
+full-site background (`client/public/photos/`) and in the login/sidebar branding:
+
+| File | Source (Wikimedia Commons) | Author | License |
+|---|---|---|---|
+| `phosphate-panorama.jpg` | Phosphate Mine Panorama | Jason Parker-Burlingham | CC BY 2.0 |
+| `phosphate-vernal.jpg` | Simplot Vernal Phosphate Ore Mine in Utah | Tony Webster | CC BY-SA 4.0 |
+| `phosphate-quarry.jpg`, `phosphate-equipment.jpg` | Smoky Canyon Mine (USDA Region 4) | Intermountain Forest Service | Public domain |
+| `phosphate-oron.jpg` | Phosphorite Mine Oron Israel | Wilson44691 | CC0 |
+| `phosphate-tunisia.jpg` | Phosphate mine de Redeyef, Gafsa, Tunisia | Edit de Montagne | Public domain |
+
 ## Notes
 
 - SQLite DB file: `server/data/itsm.sqlite` (back up this file + `server/uploads`).

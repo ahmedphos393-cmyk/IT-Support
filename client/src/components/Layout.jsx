@@ -63,7 +63,7 @@ export default function Layout() {
   }[user?.role] || user?.role;
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] flex">
+    <div className="min-h-screen text-[var(--text)] flex">
       {/* sidebar */}
       <aside className={`fixed inset-y-0 ${i18n.language === 'ar' ? 'right-0' : 'left-0'} z-40 w-72 bg-white dark:bg-[#121c18] border-r border-l-0 dark:border-[#22332d] border-[var(--border)] transform transition-transform duration-200 lg:translate-x-0 ${sidebarOpen ? 'translate-x-0' : (i18n.language === 'ar' ? 'translate-x-full lg:translate-x-0' : '-translate-x-full lg:translate-x-0')}`}>
         <div className="h-full flex flex-col">
@@ -74,7 +74,14 @@ export default function Layout() {
               <div className="text-xs text-[var(--muted)] truncate">{t('appName')}</div>
             </div>
           </div>
-          <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
+          <div className="p-3">
+            <div className="h-28 rounded-xl overflow-hidden relative bg-brand-900">
+              <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url('./photos/phosphate-panorama.jpg')" }} />
+              <div className="absolute inset-0 bg-gradient-to-t from-brand-900/85 via-brand-900/25 to-transparent" />
+              <div className="absolute bottom-2 left-3 right-3 text-white text-xs font-semibold tracking-wide drop-shadow">Phosphate Misr · Mining Operations</div>
+            </div>
+          </div>
+          <nav className="flex-1 p-3 pt-0 space-y-1 overflow-y-auto">
             {links.map(link => (
               <NavLink key={link.to} to={link.to} end={link.to === '/'}
                 onClick={() => setSidebarOpen(false)}

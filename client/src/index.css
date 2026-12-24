@@ -19,6 +19,26 @@
 html, body, #root { height: 100%; }
 body { margin: 0; background: var(--bg); color: var(--text); font-family: Inter, "Segoe UI", Tahoma, Arial, sans-serif; }
 * { box-sizing: border-box; }
+
+/* Phosphate photography background across the entire portal */
+.site-backdrop { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; background: var(--bg); }
+.site-backdrop__photos { position: absolute; inset: 0; opacity: .38; transition: opacity .3s ease; }
+.dark .site-backdrop__photos { opacity: .46; }
+.site-backdrop__slide { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; animation: backdropCycle 42s linear infinite; will-change: opacity; }
+.site-backdrop__veil { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(246,248,247,.62) 0%, rgba(246,248,247,.42) 50%, rgba(246,248,247,.60) 100%); }
+.dark .site-backdrop__veil { background: linear-gradient(135deg, rgba(15,23,20,.70) 0%, rgba(15,23,20,.52) 50%, rgba(15,23,20,.72) 100%); }
+.app-shell { position: relative; z-index: 1; min-height: 100%; }
+@keyframes backdropCycle {
+  0% { opacity: 0; }
+  2% { opacity: 1; }
+  14.3% { opacity: 1; }
+  16.7% { opacity: 0; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-backdrop__slide { animation: none; }
+  .site-backdrop__slide:first-child { opacity: 1; }
+}
 .scrollbar-thin::-webkit-scrollbar { width: 8px; height: 8px; }
 .scrollbar-thin::-webkit-scrollbar-thumb { background: #cbd5d0; border-radius: 999px; }
 .dark .scrollbar-thin::-webkit-scrollbar-thumb { background: #355044; }

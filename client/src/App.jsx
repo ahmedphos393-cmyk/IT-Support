@@ -2,6 +2,7 @@ import React from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { useAuth } from './context/AuthContext';
 import Layout from './components/Layout';
+import SiteBackdrop from './components/SiteBackdrop';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 import Tickets from './pages/Tickets';
@@ -22,7 +23,10 @@ function Protected({ children, roles }) {
 
 export default function App() {
   return (
-    <Routes>
+    <>
+      <SiteBackdrop />
+      <div className="app-shell">
+        <Routes>
       <Route path="/login" element={<Login />} />
       <Route path="/" element={<Protected><Layout /></Protected>}>
         <Route index element={<Dashboard />} />
@@ -36,6 +40,8 @@ export default function App() {
         <Route path="profile" element={<Profile />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+        </Routes>
+      </div>
+    </>
   );
 }

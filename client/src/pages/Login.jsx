@@ -49,8 +49,10 @@ export default function Login() {
   ];
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] flex">
-      <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-brand-900 via-brand-800 to-brand-700 text-white p-12 flex-col justify-between relative overflow-hidden">
+    <div className="min-h-screen flex">
+      <div className="hidden lg:flex lg:w-1/2 bg-brand-900 text-white p-12 flex-col justify-between relative overflow-hidden">
+        <div className="absolute inset-0 bg-cover bg-center opacity-60" style={{backgroundImage:"url('./photos/phosphate-vernal.jpg')"}} />
+        <div className="absolute inset-0 bg-gradient-to-br from-brand-900/90 via-brand-800/75 to-brand-700/85" />
         <div className="absolute inset-0 opacity-10" style={{backgroundImage:'radial-gradient(circle at 1px 1px, white 1px, transparent 0)', backgroundSize:'28px 28px'}} />
         <div className="relative">
           <div className="flex items-center gap-4">
@@ -83,7 +85,10 @@ export default function Login() {
             ))}
           </div>
         </div>
-        <div className="relative text-sm text-brand-100">© {new Date().getFullYear()} Phosphate Misr. Internal IT System.</div>
+        <div>
+          <div className="relative text-sm text-brand-100">© {new Date().getFullYear()} Phosphate Misr. Internal IT System.</div>
+          <div className="relative text-[11px] text-brand-200/70 mt-1">Phosphate site photography via Wikimedia Commons (credits in README).</div>
+        </div>
       </div>
 
       <div className="flex-1 flex items-center justify-center p-6">
